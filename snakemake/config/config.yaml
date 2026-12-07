@@ -22,3 +22,6 @@ ser: None
 # See https://www.microscopesinternational.com/support/kb/article/ngn1076.aspx
 pyramidal: Y
 
+# Number of channels in input
+n_channels: 5
+
