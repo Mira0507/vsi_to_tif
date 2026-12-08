@@ -80,7 +80,7 @@ rule convert_separately:
         runtime=60 * 6
     params:
         series = config['ser'],
-        pyramidal = config['pyramidal'],
+        pyramidal = 'N',
         conda_env = config['conda_env']
     shell:
         """
@@ -89,6 +89,7 @@ rule convert_separately:
             tif = "{output.tif}",
             input_meta_out = "{wildcards.outputdir}/{wildcards.name}/input_metadata_channel{wildcards.n}.txt",
             output_meta_out = "{wildcards.outputdir}/{wildcards.name}/output_metadata_channel{wildcards.n}.txt",
+            channel = "{wildcards.n}",
             ser = "{params.series}",
             conda_env = "{params.conda_env}",
             pyramidal = "{params.pyramidal}");
