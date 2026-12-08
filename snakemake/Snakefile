@@ -18,10 +18,10 @@ rule all:
         expand("{outputdir}/{name}/converted.ome.tif",
                outputdir=config['outdir'],
                name=list(sample.index)),
-        expand("{outputdir}/{name}/converted.ome.channel{n}.tif",
+        expand("{outputdir}/{name}/converted.ome.c{n}.tif",
                outputdir=config['outdir'],
                name=list(sample.index),
-               n=range(1, config['n_channels'] + 1))
+               n=range(config['n_channels']))
 
 rule convert_all:
     """
@@ -71,8 +71,8 @@ rule convert_separately:
         vsi = lambda wildcards: sample.loc[wildcards.name, 'input_vsi'],
         rmd = "conversion_separated.Rmd"
     output: 
-        tif = "{outputdir}/{name}/converted.ome.channel{n}.tif",
-        html = "{outputdir}/{name}/conversion_separated_channel{n}.html"
+        tif = "{outputdir}/{name}/converted.ome.c{n}.tif",
+        html = "{outputdir}/{name}/conversion_separated_c{n}.html"
     threads: 2
     resources:
         mem_mb=1024 * 40,
@@ -87,15 +87,15 @@ rule convert_separately:
         Rscript -e 'params = list(
             vsi = "{input.vsi}",
             tif = "{output.tif}",
-            input_meta_out = "{wildcards.outputdir}/{wildcards.name}/input_metadata_channel{wildcards.n}.txt",
-            output_meta_out = "{wildcards.outputdir}/{wildcards.name}/output_metadata_channel{wildcards.n}.txt",
+            input_meta_out = "{wildcards.outputdir}/{wildcards.name}/input_metadata_c{wildcards.n}.txt",
+            output_meta_out = "{wildcards.outputdir}/{wildcards.name}/output_metadata_c{wildcards.n}.txt",
             channel = "{wildcards.n}",
             ser = "{params.series}",
             conda_env = "{params.conda_env}",
             pyramidal = "{params.pyramidal}");
         rmarkdown::render("{input.rmd}",
             output_dir = "{wildcards.outputdir}/{wildcards.name}",
-            intermediates_dir = "{wildcards.outputdir}/{wildcards.name}_channel{wildcards.n}",
+            intermediates_dir = "{wildcards.outputdir}/{wildcards.name}_c{wildcards.n}",
             params = params,
             output_file = "{output.html}")'
         """
