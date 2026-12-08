@@ -227,6 +227,10 @@ suggested by 10x Genomics.
 | 10× / 0.45 - 10× / 0.5       | 10,000–20,000                         | 0.4–0.8               | Tissue compartments with 1–10 cells (3–10 µm) |
 | 20× / 0.8                    | 15,000–45,000                         | 0.2–0.5               | Subcellular resolution, nuclear features (0.5–2.5 µm) |
 
+```{r target_channe}
+print(paste0("Target channel for conversion: ", channel))
+```
+
 ```{python run_bfconvert}
 
 # ------------------------------------------------------------------------------
