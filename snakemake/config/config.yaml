@@ -22,8 +22,6 @@ ser: None
 # See https://www.microscopesinternational.com/support/kb/article/ngn1076.aspx
 pyramidal: Y
 
-# Number of channels in input
-# NOTE: 
-# When set to 5, the following channels are converted: 0, 1, 2, 3, 4
-n_channels: 5
+# Channels to be converted individually
+n_channels: [0, 1, 2, 3, 4]
 

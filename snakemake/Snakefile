@@ -21,7 +21,7 @@ rule all:
         expand("{outputdir}/{name}/converted.ome.c{n}.tif",
                outputdir=config['outdir'],
                name=list(sample.index),
-               n=range(config['n_channels']))
+               n=config['n_channels'])
 
 rule convert_all:
     """
