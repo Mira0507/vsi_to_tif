@@ -95,7 +95,7 @@ rule convert_separately:
             pyramidal = "{params.pyramidal}");
         rmarkdown::render("{input.rmd}",
             output_dir = "{wildcards.outputdir}/{wildcards.name}",
-            intermediates_dir = "{wildcards.outputdir}/{wildcards.name}_c{wildcards.n}",
+            intermediates_dir = tempdir("{wildcards.outputdir}/{wildcards.name}_c{wildcards.n}"),
             params = params,
             output_file = "{output.html}")'
         """
