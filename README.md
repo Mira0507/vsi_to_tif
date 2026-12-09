@@ -163,23 +163,66 @@ output files:
 $ tree
 .
 ├── noperm
+│   ├── conversion_all.html
+│   ├── conversion_separated_c0.html
+│   ├── conversion_separated_c1.html
+│   ├── conversion_separated_c2.html
+│   ├── conversion_separated_c3.html
+│   ├── conversion_separated_c4.html
+│   ├── converted.ome.c0.tif
+│   ├── converted.ome.c1.tif
+│   ├── converted.ome.c2.tif
+│   ├── converted.ome.c3.tif
+│   ├── converted.ome.c4.tif
 │   ├── converted.ome.tif
-│   ├── image_conversion.html
-│   ├── input_metadata.txt
-│   └── output_metadata.txt
+│   ├── input_metadata_all.txt
+│   ├── input_metadata_c0.txt
+│   ├── input_metadata_c1.txt
+│   ├── input_metadata_c2.txt
+│   ├── input_metadata_c3.txt
+│   ├── input_metadata_c4.txt
+│   ├── output_metadata_all.txt
+│   ├── output_metadata_c0.txt
+│   ├── output_metadata_c1.txt
+│   ├── output_metadata_c2.txt
+│   ├── output_metadata_c3.txt
+│   └── output_metadata_c4.txt
 └── perm
+    ├── conversion_all.html
+    ├── conversion_separated_c0.html
+    ├── conversion_separated_c1.html
+    ├── conversion_separated_c2.html
+    ├── conversion_separated_c3.html
+    ├── conversion_separated_c4.html
+    ├── converted.ome.c0.tif
+    ├── converted.ome.c1.tif
+    ├── converted.ome.c2.tif
+    ├── converted.ome.c3.tif
+    ├── converted.ome.c4.tif
     ├── converted.ome.tif
-    ├── image_conversion.html
-    ├── input_metadata.txt
-    └── output_metadata.txt
+    ├── input_metadata_all.txt
+    ├── input_metadata_c0.txt
+    ├── input_metadata_c1.txt
+    ├── input_metadata_c2.txt
+    ├── input_metadata_c3.txt
+    ├── input_metadata_c4.txt
+    ├── output_metadata_all.txt
+    ├── output_metadata_c0.txt
+    ├── output_metadata_c1.txt
+    ├── output_metadata_c2.txt
+    ├── output_metadata_c3.txt
+    └── output_metadata_c4.txt
 
-2 directories, 8 files
+2 directories, 48 files
 ```
 
-- `converted.ome.tif`: output converted OME-TIFF file
-- `image_conversion.html`: summary of image conversion process
-- `input_metadata.txt`: metadata of input `vsi` image
-- `output_metadata.txt`: metadata of output OME-TIFF image
+- `converted.ome.tif`: output converted OME-TIFF file, all channels
+- `converted.ome.<channel>.tif`: output converted OME-TIFF file, individual channels
+- `conversion_all.html`: summary of image conversion process, all channels
+- `conversion_separated.html`: summary of image conversion process, individual channels
+- `input_metadata_all.txt` and `input_metadata_<channel>.txt`: metadata of input `vsi` image
+- `output_metadata_all.txt`: metadata of output OME-TIFF image, all channels
+- `output_metadata_<channel>.txt`: metadata of output OME-TIFF image, individual channels
 
 ## Further steps
 
