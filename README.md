@@ -1,16 +1,19 @@
 # vsi_to_tif
 
 This repository is designed to convert multiple image files with the `vsi` format to 
-[OME-TIFF](https://docs.openmicroscopy.org/ome-model/5.6.3/ome-tiff/) at once using 
-[Snakemake](https://snakemake.readthedocs.io/en/stable). The `vsi` image files generated 
+[OME-TIFF](https://docs.openmicroscopy.org/ome-model/5.6.3/ome-tiff/) in parallel using 
+[Snakemake](https://snakemake.readthedocs.io/en/stable). Each input produces one 
+multi-channel OME-TIFF for the selected series plus one OME-TIFF for each configured 
+channel.
+
+The `vsi` image files generated 
 by Olympus microscopes (e.g. [Olympus VS200 scanner](https://www.olympus-global.com/news/2019/nr01430.html))
 have limited compatibility with image processing tools. Converting individual `vsi` 
 images using [Fiji](https://imagej.net/software/fiji/) with [Bio-Formats](https://bio-formats.readthedocs.io/en/v8.3.0/about/index.html) or 
 [QuPath](https://qupath.github.io/) has been a common solution with substantial effort and time, 
 depending on the input load. 
 
-Here, I’d like to share a simple Snakemake pipeline that allows parallel 
-conversion of multiple input `vsi` images at once. This approach uses 
+The current pipeline reduces time and energy by leveraging 
 [`bftools`](https://bio-formats.readthedocs.io/en/v8.3.0/users/comlinetools/index.html), 
 a collection of command-line tools provided by 
 the Bio-Formats library.
@@ -35,10 +38,12 @@ The Snakemake profile is cluster-specific. The current wrapper is for the
 [Slurm cluster of NIH Biowulf](https://hpc.nih.gov/docs/userguide.html). If you are new
 to setting up your Snakemake profile, follow the instructions in 
 *[Setting up Snakemake profile](#setting-up-snakemake-profile)*.
-- `snakemake/config/sampletable.txt`: 
+- `snakemake/config/sampletable.tsv`: 
 Specifying sample names and corresponding input image paths
-- `snakemake/image_conversion.Rmd`: 
-Wrapper script running `bftools` for image conversion
+- `snakemake/conversion_all.Rmd`: 
+Wrapper script running `bftools` for all-channel conversion
+- `snakemake/conversion_separated.Rmd`: 
+Wrapper script running `bftools` for per-channel conversion
 
 ## Setting up Snakemake profile
 
@@ -95,6 +100,8 @@ structure, being progressively downscaled throughout the series. For more detail
 a pyramidal image, refer to 
 [What is a pyramidal image?](https://www.microscopesinternational.com/support/kb/article/ngn1076.aspx).
 
+- `n_channels`: List. The selection of channels for per-channel conversion.
+This does not apply to all-channel conversion.
 
 ## Sampletable (`snakemake/config/sampletable.tsv`)
 
@@ -156,23 +163,66 @@ output files:
 $ tree
 .
 ├── noperm
+│   ├── conversion_all.html
+│   ├── conversion_separated_c0.html
+│   ├── conversion_separated_c1.html
+│   ├── conversion_separated_c2.html
+│   ├── conversion_separated_c3.html
+│   ├── conversion_separated_c4.html
+│   ├── converted.ome.c0.tif
+│   ├── converted.ome.c1.tif
+│   ├── converted.ome.c2.tif
+│   ├── converted.ome.c3.tif
+│   ├── converted.ome.c4.tif
 │   ├── converted.ome.tif
-│   ├── image_conversion.html
-│   ├── input_metadata.txt
-│   └── output_metadata.txt
+│   ├── input_metadata_all.txt
+│   ├── input_metadata_c0.txt
+│   ├── input_metadata_c1.txt
+│   ├── input_metadata_c2.txt
+│   ├── input_metadata_c3.txt
+│   ├── input_metadata_c4.txt
+│   ├── output_metadata_all.txt
+│   ├── output_metadata_c0.txt
+│   ├── output_metadata_c1.txt
+│   ├── output_metadata_c2.txt
+│   ├── output_metadata_c3.txt
+│   └── output_metadata_c4.txt
 └── perm
+    ├── conversion_all.html
+    ├── conversion_separated_c0.html
+    ├── conversion_separated_c1.html
+    ├── conversion_separated_c2.html
+    ├── conversion_separated_c3.html
+    ├── conversion_separated_c4.html
+    ├── converted.ome.c0.tif
+    ├── converted.ome.c1.tif
+    ├── converted.ome.c2.tif
+    ├── converted.ome.c3.tif
+    ├── converted.ome.c4.tif
     ├── converted.ome.tif
-    ├── image_conversion.html
-    ├── input_metadata.txt
-    └── output_metadata.txt
+    ├── input_metadata_all.txt
+    ├── input_metadata_c0.txt
+    ├── input_metadata_c1.txt
+    ├── input_metadata_c2.txt
+    ├── input_metadata_c3.txt
+    ├── input_metadata_c4.txt
+    ├── output_metadata_all.txt
+    ├── output_metadata_c0.txt
+    ├── output_metadata_c1.txt
+    ├── output_metadata_c2.txt
+    ├── output_metadata_c3.txt
+    └── output_metadata_c4.txt
 
-2 directories, 8 files
+2 directories, 48 files
 ```
 
-- `converted.ome.tif`: output converted OME-TIFF file
-- `image_conversion.html`: summary of image conversion process
-- `input_metadata.txt`: metadata of input `vsi` image
-- `output_metadata.txt`: metadata of output OME-TIFF image
+- `converted.ome.tif`: output converted OME-TIFF file, all channels
+- `converted.ome.<channel>.tif`: output converted OME-TIFF file, individual channels
+- `conversion_all.html`: summary of image conversion process, all channels
+- `conversion_separated.html`: summary of image conversion process, individual channels
+- `input_metadata_all.txt` and `input_metadata_<channel>.txt`: metadata of input `vsi` image
+- `output_metadata_all.txt`: metadata of output OME-TIFF image, all channels
+- `output_metadata_<channel>.txt`: metadata of output OME-TIFF image, individual channels
 
 ## Further steps
 

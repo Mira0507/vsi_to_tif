@@ -15,19 +15,26 @@ sample = pd.read_table(config['sampletable']).set_index('samplename', drop=False
 
 rule all:
     input:
-        expand("{outputdir}/{name}/converted.ome.tif", outputdir=config['outdir'], name=list(sample.index))
+        expand("{outputdir}/{name}/converted.ome.tif",
+               outputdir=config['outdir'],
+               name=list(sample.index)),
+        expand("{outputdir}/{name}/converted.ome.c{n}.tif",
+               outputdir=config['outdir'],
+               name=list(sample.index),
+               n=config['n_channels'])
 
-rule convert:
+rule convert_all:
     """
     This rule converts VSI images to OME-TIFF format 
-    using the bftools package
+    using the bftools package;
+    generate one tif output
     """
     input: 
         vsi = lambda wildcards: sample.loc[wildcards.name, 'input_vsi'],
-        rmd = "image_conversion.Rmd"
+        rmd = "conversion_all.Rmd"
     output: 
         tif = "{outputdir}/{name}/converted.ome.tif",
-        html = "{outputdir}/{name}/image_conversion.html"
+        html = "{outputdir}/{name}/conversion_all.html"
     threads: 2
     resources:
         mem_mb=1024 * 40,
@@ -42,14 +49,53 @@ rule convert:
         Rscript -e 'params = list(
             vsi = "{input.vsi}",
             tif = "{output.tif}",
-            input_meta_out = "{wildcards.outputdir}/{wildcards.name}/input_metadata.txt",
-            output_meta_out = "{wildcards.outputdir}/{wildcards.name}/output_metadata.txt",
+            input_meta_out = "{wildcards.outputdir}/{wildcards.name}/input_metadata_all.txt",
+            output_meta_out = "{wildcards.outputdir}/{wildcards.name}/output_metadata_all.txt",
             ser = "{params.series}",
             conda_env = "{params.conda_env}",
             pyramidal = "{params.pyramidal}");
         rmarkdown::render("{input.rmd}",
             output_dir = "{wildcards.outputdir}/{wildcards.name}",
             intermediates_dir = "{wildcards.outputdir}/{wildcards.name}",
+            params = params,
+            output_file = "{output.html}")'
+        """
+
+rule convert_separately:
+    """
+    This rule converts VSI images to OME-TIFF format 
+    using the bftools package;
+    generate as many output tifs as channels
+    """
+    input: 
+        vsi = lambda wildcards: sample.loc[wildcards.name, 'input_vsi'],
+        rmd = "conversion_separated.Rmd"
+    output: 
+        tif = "{outputdir}/{name}/converted.ome.c{n}.tif",
+        html = "{outputdir}/{name}/conversion_separated_c{n}.html"
+    threads: 2
+    resources:
+        mem_mb=1024 * 40,
+        disk_mb=1024 * 20,
+        runtime=60 * 6
+    params:
+        series = config['ser'],
+        pyramidal = 'N',
+        conda_env = config['conda_env']
+    shell:
+        """
+        Rscript -e 'params = list(
+            vsi = "{input.vsi}",
+            tif = "{output.tif}",
+            input_meta_out = "{wildcards.outputdir}/{wildcards.name}/input_metadata_c{wildcards.n}.txt",
+            output_meta_out = "{wildcards.outputdir}/{wildcards.name}/output_metadata_c{wildcards.n}.txt",
+            channel = "{wildcards.n}",
+            ser = "{params.series}",
+            conda_env = "{params.conda_env}",
+            pyramidal = "{params.pyramidal}");
+        rmarkdown::render("{input.rmd}",
+            output_dir = "{wildcards.outputdir}/{wildcards.name}",
+            intermediates_dir = tempdir("{wildcards.outputdir}/{wildcards.name}_c{wildcards.n}"),
             params = params,
             output_file = "{output.html}")'
         """
