@@ -7,3 +7,6 @@ bftools/
 *.snakemake/
 *Snakefile.log
 *logs/
+*.out
+/.conda-docs/
+/docs/site/

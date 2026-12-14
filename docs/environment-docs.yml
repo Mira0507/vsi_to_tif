@@ -1,0 +1,7 @@
+name: vsi-to-tif-docs
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - mkdocs=1.6.1
