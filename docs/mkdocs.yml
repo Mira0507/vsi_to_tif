@@ -1,0 +1,13 @@
+site_name: vsi_to_tif
+site_url: https://Mira0507.github.io/vsi_to_tif/
+docs_dir: pages
+use_directory_urls: false
+theme: readthedocs
+plugins:
+  - search
+nav:
+  - Overview: index.md
+  - Run locally: quickstart.md
+  - Inputs and configuration: configuration.md
+  - Run on NIH Biowulf: biowulf.md
+  - Output files: outputs.md
