@@ -1,5 +1,7 @@
 # vsi_to_tif
 
+See [documentation](https://mira0507.github.io/vsi_to_tif).
+
 This repository is designed to convert multiple image files with the `vsi` format to 
 [OME-TIFF](https://docs.openmicroscopy.org/ome-model/5.6.3/ome-tiff/) in parallel using 
 [Snakemake](https://snakemake.readthedocs.io/en/stable). Each input produces one 
