@@ -13,7 +13,8 @@ Both routes use the same sample table and conversion settings.
 The `vsi` image files generated 
 by Olympus microscopes (e.g. [Olympus VS200 scanner](https://www.olympus-global.com/news/2019/nr01430.html))
 have limited compatibility with image processing tools. Converting individual `vsi` 
-images using [Fiji](https://imagej.net/software/fiji/) with [Bio-Formats](https://bio-formats.readthedocs.io/en/v8.3.0/about/index.html) or 
+images using [Fiji](https://imagej.net/software/fiji/) with 
+[Bio-Formats](https://bio-formats.readthedocs.io/en/v8.3.0/about/index.html) or 
 [QuPath](https://qupath.github.io/) has been a common solution with substantial effort and time, 
 depending on the input load. 
 
@@ -28,6 +29,18 @@ workflow:
 - [`bfconvert`](https://bio-formats.readthedocs.io/en/v8.3.0/users/comlinetools/conversion.html)
 
 ## Scripts
+
+```bash
+$ tree snakemake
+snakemake
+├── config
+│   ├── config.yaml
+│   └── sampletable.txt
+├── conversion_all.Rmd
+├── conversion_separated.Rmd
+├── Snakefile
+└── WRAPPER_SLURM
+```
 
 - `snakemake/Snakefile`: Running Snakemake pipeline to convert `vsi` to `tif`
 - `snakemake/config/config.yaml`: Configuring Snakemake
